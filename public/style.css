@@ -1,0 +1,179 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: black;
+  color: white;
+}
+
+#entrada {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#entrada h1 {
+  font-size: 55px;
+  letter-spacing: 8px;
+  text-shadow: 0 0 30px #00aaff;
+}
+
+#entrada p {
+  margin-top: 20px;
+  color: #ccc;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  background: url("gojo.jpg") center/cover no-repeat;
+  animation: zoomBg 12s infinite alternate ease-in-out;
+  filter: brightness(0.45) blur(1px);
+}
+
+@keyframes zoomBg {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0,170,255,0.18), rgba(0,0,0,0.9));
+}
+
+.mouse-light {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0,153,255,.28), transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.profile {
+  position: relative;
+  z-index: 5;
+  height: 100vh;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: aparecer 1.2s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.avatar {
+  width: 115px;
+  height: 115px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #00aaff;
+  box-shadow: 0 0 45px #00aaff;
+  margin-bottom: 25px;
+}
+
+.profile h1 {
+  font-size: 48px;
+  letter-spacing: 6px;
+  text-shadow: 0 0 25px white, 0 0 45px #00aaff;
+}
+
+.frase {
+  margin-top: 10px;
+  color: #ddd;
+  font-size: 18px;
+}
+
+.icons {
+  margin-top: 28px;
+  display: flex;
+  gap: 20px;
+}
+
+.icons a {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.icons i {
+  font-size: 31px;
+  color: white;
+}
+
+.icons a:hover {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.instagram:hover {
+  box-shadow: 0 0 30px #ff0077;
+}
+
+.instagram:hover i {
+  color: #ff0077;
+}
+
+.youtube:hover {
+  box-shadow: 0 0 30px red;
+}
+
+.youtube:hover i {
+  color: red;
+}
+
+.views {
+  margin-top: 30px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: white;
+  z-index: 3;
+  animation: cair linear infinite;
+}
+
+@keyframes cair {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+#player {
+  display: none;
+}
